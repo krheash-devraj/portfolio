@@ -4,1078 +4,223 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Krheash DevRaj — Actor · Writer · Voice Artist</title>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+<meta name="description" content="Krheash DevRaj — actor, writer and voice-over artist, Hyderabad. Telugu · Hindi · English · Malayalam · Tamil · Bengali. Portfolio for casting directors.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --ink: #0A0A0A;
-  --paper: #F5F0E8;
-  --yellow: #FFD700;
-  --red: #E63946;
-  --blue: #1D3461;
-  --cyan: #00B4D8;
-  --orange: #FF6B35;
-  --purple: #7B2D8B;
-  --green: #2DC653;
-  --white: #FFFEF5;
-  --halftone-size: 4px;
-  --border: 3px solid var(--ink);
-  --border-thick: 5px solid var(--ink);
-  --shadow: 6px 6px 0 var(--ink);
-  --shadow-sm: 3px 3px 0 var(--ink);
-}
+:root{--ink:#111;--ink2:#1b1b1b;--paper:#F3F0E8;--paper2:#E8E3D6;--red:#B22222;--red2:#d63a2b;--mute:#8a8579;--line:rgba(243,240,232,.14)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
+.mono{font-family:'Space Mono',monospace}
+/* sprocket strip */
+.strip,.divider{height:26px;background:var(--ink);position:relative;overflow:hidden}
+.strip::before,.divider::before{content:"";position:absolute;left:0;right:0;top:8px;height:10px;background:repeating-linear-gradient(90deg,var(--paper) 0 14px,transparent 14px 30px);opacity:.9;border-radius:2px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 30px);mask:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 30px)}
+.divider{animation:none}
+/* loader */
+.loader{position:fixed;inset:0;background:var(--ink);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:ld .5s 1.8s forwards}
+@keyframes ld{to{opacity:0;visibility:hidden}}
+.loader-text{font-family:'Anton',sans-serif;font-size:5rem;letter-spacing:.06em;color:var(--paper)}
+.loader-sub{font-family:'Space Mono',monospace;font-size:.75rem;letter-spacing:.35em;color:var(--red2)}
+.loader-dots{display:flex;gap:8px}
+.loader-dot{width:10px;height:10px;background:var(--red);border-radius:50%;animation:bl 1s infinite}
+.loader-dot:nth-child(2){animation-delay:.2s}.loader-dot:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,100%{opacity:.2}50%{opacity:1}}
+/* cursor */
+.cursor{position:fixed;width:8px;height:8px;background:var(--red2);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+.cursor-ring{position:fixed;width:40px;height:40px;border:1px solid var(--red2);border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);transition:width .2s,height .2s}
+@media (hover:none){.cursor,.cursor-ring{display:none}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;justify-content:space-between;align-items:center;padding:14px 4vw;transition:background .3s}
+nav.scrolled{background:rgba(17,17,17,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-logo{font-family:'Anton',sans-serif;letter-spacing:.08em;text-decoration:none;font-size:1.15rem}
+.nav-links{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+.nav-links a{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--paper);opacity:.75;transition:.2s}
+.nav-links a:hover{opacity:1;color:var(--red2)}
+@media(max-width:820px){.nav-links{display:none}}
+/* sections */
+section{position:relative;padding:90px 0}
+.section-wrap{max-width:1240px;margin:0 auto;padding:0 5vw}
+section.paper{background:var(--paper);color:var(--ink)}
+section.paper .chapter-title{color:var(--ink)}
+section.paper .chapter-line{background:rgba(17,17,17,.25)}
+.chapter-header{display:flex;align-items:center;gap:18px;margin-bottom:46px;flex-wrap:wrap}
+.chapter-num{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.25em;background:var(--red);color:#fff;padding:6px 12px;font-weight:700;text-transform:uppercase}
+.chapter-num::before{content:"SCENE "}
+.chapter-title{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(2.4rem,6vw,4.6rem);line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.chapter-line{flex:1;min-width:40px;height:2px;background:var(--line)}
+/* reveal */
+.reveal,.reveal-scale{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal-scale{transform:scale(.97)}
+.reveal.visible,.reveal-scale.visible{opacity:1;transform:none}
+/* hero */
+#hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;padding:0;background:var(--ink)}
+.hero-left{padding:130px 5vw 70px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.hero-eyebrow{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.35em;color:var(--red2);text-transform:uppercase}
+.hero-name{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(4rem,11vw,9.5rem);line-height:.88;text-transform:uppercase;letter-spacing:.01em}
+.hero-name .outline{-webkit-text-stroke:2px var(--paper);color:transparent}
+.hero-tagline{font-family:'Space Mono',monospace;font-size:.8rem;letter-spacing:.2em;color:var(--mute)}
+.spec-row{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);max-width:620px}
+.spec{padding:12px 14px;border-right:1px solid var(--line)}
+.spec:last-child{border-right:0}
+.spec-k{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+.spec-v{font-family:'Anton',sans-serif;font-size:1.25rem;letter-spacing:.04em;margin-top:2px}
+.hero-stats{display:flex;gap:34px;flex-wrap:wrap}
+.stat-value{font-family:'Anton',sans-serif;font-size:2.6rem;line-height:1;color:var(--red2)}
+.stat-label{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.lang-label{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.25em;color:var(--mute);margin-bottom:8px}
+.lang-pills{display:flex;flex-wrap:wrap;gap:8px}
+.lang-pill{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid currentColor;padding:5px 12px;transition:.2s}
+.lang-pill:hover{background:var(--red);border-color:var(--red);color:#fff}
+.hero-right{position:relative;background:#000;min-height:520px;overflow:hidden;border-left:1px solid var(--line)}
+.hero-right::before,.hero-right::after{content:"";position:absolute;left:0;right:0;height:22px;z-index:4;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(243,240,232,.85) 9px 23px,transparent 23px 34px) center/100% 9px no-repeat,#000}
+.hero-right::before{top:0}.hero-right::after{bottom:0}
+.hero-badge{position:absolute;top:84px;left:18px;z-index:5;background:var(--red);color:#fff;font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.2em;padding:6px 12px;font-weight:700}
+.hero-fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#181818}
+.hero-mono{font-family:'Anton',sans-serif;font-size:9rem;color:#2a2a2a}
+.hero-slideshow-wrap{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+.slide.active{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:contrast(1.04) saturate(.92)}
+.slide-caption{position:absolute;left:0;right:0;bottom:22px;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.slide-caption-text{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.22em}
+.slide-dots{display:flex;gap:7px}
+.slide-dot{width:9px;height:9px;border:1px solid var(--paper);cursor:pointer}
+.slide-dot.active{background:var(--red);border-color:var(--red)}
+@media(max-width:900px){#hero{grid-template-columns:1fr}.hero-right{min-height:480px;order:-1}.hero-left{padding-top:50px}.spec-row{grid-template-columns:repeat(2,1fr)}.spec:nth-child(2){border-right:0}.spec:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+/* clapper bar */
+.clapper{background:var(--ink);color:var(--paper);padding:0}
+.clapper-stripes{height:22px;background:repeating-linear-gradient(-45deg,var(--paper) 0 20px,var(--ink) 20px 40px)}
+.clapper-text{padding:14px 5vw;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.25em;display:flex;gap:26px;flex-wrap:wrap;text-transform:uppercase}
+.clapper-text b{color:var(--red2)}
+/* about */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px}
+.about-panel-label{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.3em;color:var(--red);margin-bottom:14px;text-transform:uppercase}
+.about-bio{font-size:1.06rem;max-width:62ch}
+.about-bio strong{color:var(--red)}
+.bubble{margin-top:22px;border-left:4px solid var(--red);padding:6px 0 6px 18px;font-family:'Anton',sans-serif;font-size:1.6rem;line-height:1.25;letter-spacing:.02em}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px}
+.skill-tag{border:1px solid var(--ink);padding:7px 14px;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transition:.2s}
+.skill-tag:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+/* category tag */
+.cat-badge{display:inline-block;font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;background:var(--red);color:#fff;padding:7px 14px;margin-bottom:22px;font-weight:700}
+.cat-badge::before{content:"▶  "}
+/* cards */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.film-reel-outer{position:relative}
+.film-reel{display:flex;gap:20px;overflow-x:auto;padding:30px 4px 22px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--red) transparent;position:relative}
+.film-reel .project-card{flex:0 0 290px;scroll-snap-align:start}
+.project-card{position:relative;background:var(--paper);color:var(--ink);padding:22px 20px 22px;border:1px solid rgba(17,17,17,.2);border-top:5px solid var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
+section.paper .project-card{background:#fff}
+.project-card:hover{transform:translateY(-6px)!important;box-shadow:8px 8px 0 var(--red);border-top-color:var(--red)}
+.corner-accent{position:absolute;top:0;right:0;width:0;height:0;border-top:26px solid var(--red);border-left:26px solid transparent}
+.project-year{font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.2em;color:var(--red);text-transform:uppercase;margin-bottom:8px;padding-right:20px}
+.project-title{font-family:'Anton',sans-serif;font-size:1.6rem;line-height:1.1;text-transform:uppercase;letter-spacing:.02em;margin-bottom:14px}
+.project-meta{display:grid;gap:6px}
+.meta-row{display:flex;gap:10px;font-size:.84rem;border-top:1px dashed rgba(17,17,17,.25);padding-top:6px}
+.meta-key{flex:0 0 78px;font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:#7a766c;padding-top:3px}
+.meta-val{font-weight:600}
+.in-production,.ott-badge{display:inline-block;margin-top:16px;font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;font-weight:700;color:#fff;background:var(--ink)}
+.in-production{background:var(--red);position:relative;padding-left:24px}
+.in-production::before{content:"";position:absolute;left:9px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.2}}
+.badge-netflix{background:#b1060f}.badge-prime{background:#00709e}.badge-hotstar{background:#1a2a6c}.badge-aha{background:#e8590c}.badge-zee5{background:#5b2a86}.badge-etvwin{background:#0b6e4f}
+.reel-controls{display:flex;gap:10px;margin-top:6px}
+.reel-btn{width:44px;height:44px;border:1px solid currentColor;background:transparent;color:inherit;font-size:1.4rem;cursor:pointer;transition:.2s}
+.reel-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+/* theatre */
+#theatre{background:var(--ink2)}
+.theatre-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.theatre-years-big{font-family:'Anton',sans-serif;font-size:clamp(7rem,16vw,13rem);line-height:.85;color:var(--red2)}
+.theatre-years-label{font-family:'Space Mono',monospace;letter-spacing:.3em;font-size:.72rem;color:var(--mute)}
+.theatre-play-title{font-family:'Anton',sans-serif;font-size:clamp(2rem,5vw,3.6rem);line-height:1;text-transform:uppercase}
+.theatre-role{font-family:'Space Mono',monospace;color:var(--red2);letter-spacing:.2em;font-size:.78rem;margin:10px 0 18px;text-transform:uppercase}
+.theatre-desc{max-width:60ch;color:#cfcabe}
+.theatre-desc strong{color:var(--paper)}
+@media(max-width:820px){.theatre-grid{grid-template-columns:1fr;gap:20px}}
+/* voice */
+.voice-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px}
+.voice-main,.voice-feat{border:2px solid var(--ink);padding:34px}
+.voice-feat{background:var(--ink);color:var(--paper)}
+.voice-title{font-family:'Anton',sans-serif;font-size:2.2rem;text-transform:uppercase;line-height:1.05;margin:10px 0 14px}
+.voice-desc{max-width:52ch;margin-bottom:18px}
+.voice-feat-label{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:.3em;color:var(--red2)}
+.voice-feat-title{font-family:'Anton',sans-serif;font-size:3.4rem;margin:6px 0 16px}
+.voice-feat .meta-row{border-top-color:var(--line)}
+.voice-feat .meta-key{color:var(--mute)}
+@media(max-width:820px){.voice-grid{grid-template-columns:1fr}}
+/* gallery */
+.gallery-filters,.video-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.gfilter,.vtab{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;padding:9px 16px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:.2s}
+.gfilter:hover,.vtab:hover{border-color:var(--red);color:var(--red2)}
+.gfilter.active,.vtab.active{background:var(--red);border-color:var(--red);color:#fff}
+.gallery-grid{columns:4 230px;column-gap:14px;counter-reset:fr}
+.gallery-item{break-inside:avoid;margin-bottom:14px;position:relative;cursor:pointer;background:#000;border:6px solid #000;outline:1px solid var(--line);counter-increment:fr;overflow:hidden}
+.gallery-item img{width:100%;filter:grayscale(.35) contrast(1.05);transition:.4s}
+.gallery-item:hover img{filter:none;transform:scale(1.04)}
+.gallery-item::before{content:"FR " counter(fr,decimal-leading-zero);position:absolute;top:8px;left:8px;z-index:2;background:var(--red);color:#fff;font-family:'Space Mono',monospace;font-size:.58rem;letter-spacing:.14em;padding:3px 7px}
+.gi-overlay{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.88));opacity:0;transition:.3s}
+.gallery-item:hover .gi-overlay{opacity:1}
+.gi-label{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper)}
+.empty-note{padding:40px;text-align:center;font-family:'Space Mono',monospace;letter-spacing:.2em;font-size:.8rem;border:1px dashed var(--mute);color:var(--mute)}
+/* videos */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.video-card{cursor:pointer;background:var(--ink);color:var(--paper);border-top:5px solid var(--red)}
+.video-thumb{position:relative;aspect-ratio:16/9;background:#222;overflow:hidden}
+.video-thumb img{width:100%;height:100%;object-fit:cover}
+.video-no-thumb{height:100%;display:flex;align-items:center;justify-content:center;padding:14px;text-align:center;font-family:'Anton',sans-serif;font-size:1.3rem}
+.video-play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35)}
+.play-circle{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center}
+.video-info{padding:14px 16px}
+.video-tag{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.2em;color:var(--red2);text-transform:uppercase}
+.video-title{font-family:'Anton',sans-serif;font-size:1.3rem;text-transform:uppercase}
+.video-meta{font-size:.8rem;color:var(--mute)}
+.coming-soon-block{text-align:center;padding:60px 20px;border:2px dashed rgba(17,17,17,.35)}
+.cs-title{font-family:'Anton',sans-serif;font-size:clamp(2.4rem,7vw,4.4rem);letter-spacing:.04em}
+.cs-sub{font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.3em;color:var(--red);margin-top:8px}
+/* contact */
+#contact{background:var(--red);color:#fff}
+#contact .chapter-num{background:var(--ink)}
+#contact .chapter-line{background:rgba(255,255,255,.4)}
+.cut-to{font-family:'Space Mono',monospace;font-size:.78rem;letter-spacing:.3em;margin-bottom:10px}
+.cut-big{font-family:'Anton',sans-serif;font-size:clamp(2.6rem,8vw,6.4rem);line-height:.95;text-transform:uppercase;margin-bottom:46px}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.contact-card{background:var(--ink);padding:26px;border-top:5px solid var(--paper);transition:.25s}
+.contact-card:hover{transform:translateY(-6px)}
+.contact-type{font-family:'Space Mono',monospace;font-size:.64rem;letter-spacing:.28em;color:var(--red2);margin-bottom:8px}
+.contact-value{font-family:'Anton',sans-serif;font-size:1.4rem;letter-spacing:.03em;word-break:break-word}
+.contact-value a{text-decoration:none}
+.contact-value a:hover{color:var(--red2)}
+/* footer */
+footer{background:var(--ink);padding:50px 5vw 36px;text-align:center;border-top:1px solid var(--line)}
+.footer-logo{font-family:'Anton',sans-serif;font-size:2rem;letter-spacing:.1em}
+.social-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin:18px 0}
+.social-link{font-family:'Space Mono',monospace;font-size:.7rem;letter-spacing:.2em;text-decoration:none;color:var(--mute)}
+.social-link:hover{color:var(--red2)}
+.footer-copy{font-family:'Space Mono',monospace;font-size:.62rem;letter-spacing:.2em;color:#5d5a52}
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:9000;display:none;align-items:center;justify-content:center;flex-direction:column;padding:30px}
+.lightbox.open{display:flex}
+.lb-img-wrap img{max-height:78vh;max-width:90vw;border:6px solid #000;outline:1px solid var(--line)}
+.lb-close{position:absolute;top:20px;right:24px;background:var(--red);color:#fff;border:0;padding:9px 16px;font-family:'Space Mono',monospace;letter-spacing:.16em;cursor:pointer}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:transparent;border:1px solid var(--paper);color:var(--paper);width:50px;height:50px;font-size:1.8rem;cursor:pointer}
+.lb-nav:hover{background:var(--red);border-color:var(--red)}
+.lb-prev{left:20px}.lb-next{right:20px}
+.lb-caption{margin-top:14px;font-family:'Space Mono',monospace;letter-spacing:.2em;font-size:.72rem;text-transform:uppercase}
+.lb-counter{font-family:'Space Mono',monospace;color:var(--mute);font-size:.66rem;letter-spacing:.2em;margin-top:4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal,.reveal-scale{opacity:1;transform:none}}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Comic Neue', cursive;
-  overflow-x: hidden;
-  cursor: none;
-}
-
-/* ── HALFTONE BACKGROUND PATTERN ── */
-.halftone {
-  background-image: radial-gradient(circle, var(--ink) 1px, transparent 1px);
-  background-size: var(--halftone-size) var(--halftone-size);
-  background-color: var(--paper);
-}
-.halftone-yellow {
-  background-image: radial-gradient(circle, rgba(0,0,0,0.15) 1px, transparent 1px);
-  background-size: 6px 6px;
-  background-color: var(--yellow);
-}
-.halftone-red {
-  background-image: radial-gradient(circle, rgba(0,0,0,0.2) 1px, transparent 1px);
-  background-size: 5px 5px;
-  background-color: var(--red);
-}
-.halftone-blue {
-  background-image: radial-gradient(circle, rgba(255,255,255,0.15) 1px, transparent 1px);
-  background-size: 5px 5px;
-  background-color: var(--blue);
-}
-
-/* ── CUSTOM CURSOR ── */
-.cursor {
-  width: 20px; height: 20px;
-  border: 3px solid var(--ink);
-  background: var(--yellow);
-  position: fixed; pointer-events: none; z-index: 9999;
-  transform: translate(-50%,-50%) rotate(45deg);
-  transition: width .15s, height .15s, background .15s;
-  box-shadow: 2px 2px 0 var(--ink);
-}
-.cursor.hov {
-  width: 32px; height: 32px;
-  background: var(--red);
-}
-.cursor-ring {
-  width: 40px; height: 40px;
-  border: 3px solid var(--ink);
-  position: fixed; pointer-events: none; z-index: 9998;
-  transform: translate(-50%,-50%);
-  transition: left .08s, top .08s, width .2s, height .2s;
-  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-  background: rgba(255,215,0,0.2);
-}
-
-/* ── LOADING SCREEN ── */
-.loader {
-  position: fixed; inset: 0; z-index: 10000;
-  background: var(--yellow);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  animation: loaderExit .6s 2s forwards;
-}
-.loader-text {
-  font-family: 'Bangers', cursive;
-  font-size: 8rem;
-  color: var(--ink);
-  line-height: 1;
-  text-shadow: 8px 8px 0 var(--red);
-  animation: loaderBounce 0.4s infinite alternate;
-}
-.loader-sub {
-  font-family: 'Bangers', cursive;
-  font-size: 2rem;
-  letter-spacing: .3em;
-  color: var(--ink);
-  margin-top: 1rem;
-  animation: loaderBounce 0.4s 0.1s infinite alternate;
-}
-.loader-dots {
-  display: flex; gap: 12px; margin-top: 2rem;
-}
-.loader-dot {
-  width: 16px; height: 16px;
-  background: var(--ink);
-  border-radius: 50%;
-  animation: dotBounce .5s infinite alternate;
-}
-.loader-dot:nth-child(2) { animation-delay: .15s; }
-.loader-dot:nth-child(3) { animation-delay: .3s; }
-
-@keyframes loaderBounce { to { transform: translateY(-8px); } }
-@keyframes dotBounce { to { transform: translateY(-12px); background: var(--red); } }
-@keyframes loaderExit { to { transform: translateY(-100%); } }
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: var(--ink);
-  border-bottom: 4px solid var(--yellow);
-  padding: 0 40px;
-  display: flex; align-items: center; justify-content: space-between;
-  height: 60px;
-}
-.nav-logo {
-  font-family: 'Bangers', cursive;
-  font-size: 2rem; letter-spacing: .15em;
-  color: var(--yellow);
-  text-shadow: 3px 3px 0 var(--red);
-  text-decoration: none;
-}
-.nav-links { display: flex; gap: 0; list-style: none; }
-.nav-links a {
-  font-family: 'Bangers', cursive;
-  font-size: 1rem; letter-spacing: .1em;
-  color: var(--paper);
-  text-decoration: none;
-  padding: 0 16px;
-  height: 60px; display: flex; align-items: center;
-  border-left: 2px solid rgba(255,255,255,0.1);
-  transition: background .2s, color .2s;
-  position: relative;
-}
-.nav-links a::after {
-  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
-  height: 4px; background: var(--yellow);
-  transform: scaleX(0); transition: transform .2s;
-}
-.nav-links a:hover { background: var(--yellow); color: var(--ink); }
-.nav-links a:hover::after { transform: scaleX(1); }
-
-/* ── PANEL BORDERS (Comic book panels) ── */
-.panel {
-  border: var(--border-thick);
-  position: relative;
-  overflow: hidden;
-}
-.panel::after {
-  content: '';
-  position: absolute;
-  bottom: -5px; right: -5px;
-  width: calc(100% + 5px); height: calc(100% + 5px);
-  background: var(--ink);
-  z-index: -1;
-}
-
-/* ── SPEECH BUBBLES ── */
-.bubble {
-  background: var(--white);
-  border: var(--border);
-  border-radius: 20px;
-  padding: 12px 20px;
-  position: relative;
-  box-shadow: var(--shadow-sm);
-  font-family: 'Comic Neue', cursive;
-  font-weight: 700;
-}
-.bubble::after {
-  content: '';
-  position: absolute;
-  bottom: -16px; left: 30px;
-  width: 0; height: 0;
-  border-left: 12px solid transparent;
-  border-right: 8px solid transparent;
-  border-top: 16px solid var(--ink);
-}
-.bubble::before {
-  content: '';
-  position: absolute;
-  bottom: -12px; left: 31px;
-  width: 0; height: 0;
-  border-left: 11px solid transparent;
-  border-right: 7px solid transparent;
-  border-top: 14px solid var(--white);
-  z-index: 1;
-}
-
-.thought-bubble {
-  background: var(--white);
-  border: var(--border);
-  border-radius: 50%;
-  padding: 16px 24px;
-  position: relative;
-  box-shadow: var(--shadow-sm);
-  font-family: 'Comic Neue', cursive;
-  font-weight: 700;
-}
-
-/* ── ACTION WORDS ── */
-.action-word {
-  font-family: 'Bangers', cursive;
-  display: inline-block;
-  position: relative;
-  transform: rotate(-3deg);
-}
-.pow {
-  font-size: 5rem; color: var(--red);
-  text-shadow: 5px 5px 0 var(--ink);
-  animation: wiggle 2s infinite;
-}
-.bam {
-  font-size: 4rem; color: var(--yellow);
-  text-shadow: 4px 4px 0 var(--ink);
-}
-.zap { font-size: 3rem; color: var(--cyan); text-shadow: 3px 3px 0 var(--ink); }
-
-@keyframes wiggle {
-  0%,100% { transform: rotate(-3deg) scale(1); }
-  50% { transform: rotate(3deg) scale(1.05); }
-}
-
-/* ── SPEED LINES ── */
-.speed-lines {
-  position: absolute; inset: 0;
-  background: repeating-conic-gradient(from 0deg at 50% 50%,
-    transparent 0deg, transparent 3deg,
-    rgba(0,0,0,0.03) 3deg, rgba(0,0,0,0.03) 4deg);
-  pointer-events: none;
-}
-
-/* ── SECTION HEADERS ── */
-.chapter-header {
-  display: flex; align-items: center; gap: 0;
-  margin-bottom: 48px;
-  position: relative;
-}
-.chapter-num {
-  font-family: 'Bangers', cursive;
-  font-size: 1rem; letter-spacing: .2em;
-  background: var(--red); color: var(--white);
-  padding: 6px 14px;
-  border: var(--border);
-  box-shadow: var(--shadow-sm);
-}
-.chapter-title {
-  font-family: 'Bangers', cursive;
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  letter-spacing: .06em; line-height: 1;
-  background: var(--ink); color: var(--yellow);
-  padding: 6px 24px;
-  border: var(--border);
-  border-left: none;
-  box-shadow: var(--shadow-sm);
-  text-shadow: 3px 3px 0 var(--red);
-  transform: skewX(-2deg);
-}
-.chapter-line {
-  flex: 1; height: 5px;
-  background: var(--ink);
-  position: relative;
-}
-.chapter-line::after {
-  content: ''; position: absolute;
-  right: 0; top: 50%;
-  transform: translateY(-50%);
-  width: 0; height: 0;
-  border-top: 10px solid transparent;
-  border-bottom: 10px solid transparent;
-  border-left: 16px solid var(--ink);
-}
-
-.section-wrap { padding: 80px 60px; max-width: 1400px; margin: 0 auto; }
-.divider {
-  height: 8px;
-  background: repeating-linear-gradient(90deg,
-    var(--ink) 0px, var(--ink) 20px,
-    var(--yellow) 20px, var(--yellow) 40px,
-    var(--red) 40px, var(--red) 60px,
-    var(--blue) 60px, var(--blue) 80px);
-  margin: 0;
-}
-
-/* ── HERO SECTION ── */
-#hero {
-  min-height: 100vh;
-  padding-top: 60px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--yellow);
-  position: relative;
-  overflow: hidden;
-}
-#hero .speed-lines { opacity: 0.6; }
-
-.hero-panel-left {
-  padding: 60px 50px 60px 60px;
-  position: relative; z-index: 2;
-  display: flex; flex-direction: column; justify-content: center;
-}
-
-/* BIG STARBURST behind name */
-.starburst {
-  position: absolute;
-  width: 500px; height: 500px;
-  top: 50%; left: 50%;
-  transform: translate(-50%,-50%);
-  background: var(--white);
-  clip-path: polygon(
-    50% 0%, 56% 18%, 72% 5%, 67% 23%, 85% 17%, 75% 32%,
-    95% 33%, 80% 45%, 98% 52%, 80% 56%, 93% 68%, 73% 66%,
-    76% 85%, 59% 77%, 55% 96%, 45% 79%, 38% 97%, 35% 78%,
-    19% 88%, 24% 70%, 5% 73%, 18% 59%, 1% 50%, 19% 44%,
-    4% 32%, 24% 34%, 13% 18%, 31% 25%, 28% 6%, 43% 19%
-  );
-  opacity: 0.6;
-  animation: starSpin 20s linear infinite;
-  z-index: 0;
-}
-@keyframes starSpin { to { transform: translate(-50%,-50%) rotate(360deg); } }
-
-.hero-eyebrow {
-  font-family: 'Bangers', cursive;
-  font-size: 1rem; letter-spacing: .3em;
-  background: var(--ink); color: var(--yellow);
-  display: inline-block; padding: 4px 16px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow-sm);
-  transform: rotate(-1deg);
-  position: relative; z-index: 1;
-}
-
-.hero-name {
-  font-family: 'Bangers', cursive;
-  font-size: clamp(5rem, 10vw, 9rem);
-  line-height: .88;
-  color: var(--ink);
-  position: relative; z-index: 1;
-  margin-bottom: 8px;
-}
-.hero-name .outline {
-  -webkit-text-stroke: 4px var(--ink);
-  color: var(--red);
-  display: block;
-}
-.hero-name .solid { display: block; color: var(--ink); }
-
-.hero-tagline {
-  font-family: 'Special Elite', cursive;
-  font-size: 1.1rem;
-  color: var(--ink);
-  margin-bottom: 28px;
-  position: relative; z-index: 1;
-  background: var(--white);
-  border: var(--border);
-  display: inline-block;
-  padding: 6px 14px;
-  transform: rotate(.5deg);
-  box-shadow: var(--shadow-sm);
-}
-
-.hero-stats {
-  display: flex; gap: 12px; flex-wrap: wrap;
-  margin-bottom: 28px;
-  position: relative; z-index: 1;
-}
-.stat-bubble {
-  background: var(--white);
-  border: var(--border);
-  padding: 10px 16px;
-  box-shadow: var(--shadow-sm);
-  transform: rotate(-1deg);
-  transition: transform .2s;
-}
-.stat-bubble:nth-child(2) { transform: rotate(1deg); }
-.stat-bubble:nth-child(3) { transform: rotate(-0.5deg); }
-.stat-bubble:hover { transform: scale(1.08) rotate(0deg); box-shadow: 8px 8px 0 var(--ink); }
-.stat-value {
-  font-family: 'Bangers', cursive;
-  font-size: 2.2rem; color: var(--red);
-  line-height: 1; text-shadow: 2px 2px 0 var(--ink);
-}
-.stat-label {
-  font-family: 'Comic Neue', cursive;
-  font-size: .75rem; font-weight: 700;
-  color: var(--ink); text-transform: uppercase; letter-spacing: .1em;
-}
-
-.hero-languages { position: relative; z-index: 1; }
-.lang-label {
-  font-family: 'Bangers', cursive;
-  font-size: 1rem; letter-spacing: .2em;
-  color: var(--ink); margin-bottom: 10px;
-}
-.lang-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.lang-pill {
-  font-family: 'Comic Neue', cursive;
-  font-weight: 700; font-size: .8rem;
-  background: var(--ink); color: var(--yellow);
-  padding: 4px 12px;
-  border: 2px solid var(--ink);
-  cursor: none;
-  transition: all .2s;
-  display: inline-block;
-}
-.lang-pill:hover {
-  background: var(--yellow); color: var(--ink);
-  transform: scale(1.1) rotate(-2deg);
-  box-shadow: 3px 3px 0 var(--red);
-}
-
-/* Hero right — slideshow panel */
-.hero-right {
-  position: relative;
-  border-left: var(--border-thick);
-  overflow: hidden;
-}
-.hero-slideshow-wrap {
-  position: absolute; inset: 0;
-}
-.slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s; }
-.slide.active { opacity: 1; }
-.slide img {
-  width: 100%; height: 100%;
-  object-fit: cover; object-position: top center;
-  filter: contrast(1.15) saturate(0.3);
-}
-/* Comic colour overlay */
-.slide::after {
-  content: ''; position: absolute; inset: 0;
-  background: linear-gradient(135deg,
-    rgba(255,215,0,0.25) 0%,
-    transparent 50%,
-    rgba(230,57,70,0.2) 100%);
-  mix-blend-mode: multiply;
-}
-/* Halftone overlay */
-.slide::before {
-  content: ''; position: absolute; inset: 0; z-index: 1;
-  background-image: radial-gradient(circle, rgba(0,0,0,0.4) 1px, transparent 1px);
-  background-size: 5px 5px;
-  mix-blend-mode: multiply;
-  opacity: 0.4;
-}
-.hero-fallback {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: var(--halftone-yellow);
-}
-.hero-mono {
-  font-family: 'Bangers', cursive;
-  font-size: 200px; color: rgba(0,0,0,0.08);
-  line-height: 1;
-}
-
-/* Slide caption ribbon */
-.slide-caption {
-  position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
-  background: var(--ink);
-  padding: 10px 20px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.slide-caption-text {
-  font-family: 'Bangers', cursive;
-  font-size: 1.2rem; letter-spacing: .15em;
-  color: var(--yellow);
-}
-.slide-dots { display: flex; gap: 6px; }
-.slide-dot {
-  width: 12px; height: 12px;
-  background: rgba(255,255,255,0.3);
-  border: 2px solid var(--yellow);
-  cursor: none;
-  transition: all .3s;
-  clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%);
-}
-.slide-dot.active { background: var(--yellow); transform: rotate(45deg) scale(1.2); }
-
-/* "Look: Salt & Pepper" badge */
-.hero-badge {
-  position: absolute; top: 20px; right: 20px; z-index: 10;
-  background: var(--red); color: var(--white);
-  border: var(--border); box-shadow: var(--shadow-sm);
-  padding: 8px 14px;
-  font-family: 'Bangers', cursive;
-  font-size: 1rem; letter-spacing: .1em;
-  transform: rotate(3deg);
-  animation: badgePulse 2s infinite;
-}
-@keyframes badgePulse { 0%,100%{transform:rotate(3deg) scale(1);}50%{transform:rotate(3deg) scale(1.05);} }
-
-/* ── ABOUT SECTION ── */
-#about { background: var(--white); }
-
-.about-comic-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0;
-  border: var(--border-thick);
-  box-shadow: var(--shadow);
-}
-.about-panel {
-  padding: 40px;
-  position: relative;
-}
-.about-panel:first-child {
-  border-right: var(--border-thick);
-  background: var(--paper);
-}
-.about-panel:last-child { background: var(--white); }
-
-.about-panel-label {
-  font-family: 'Bangers', cursive;
-  font-size: .85rem; letter-spacing: .2em;
-  background: var(--blue); color: var(--white);
-  display: inline-block; padding: 3px 12px;
-  margin-bottom: 16px;
-  box-shadow: var(--shadow-sm);
-}
-.about-bio {
-  font-family: 'Comic Neue', cursive;
-  font-size: 1.05rem; line-height: 1.8;
-  color: var(--ink);
-}
-.about-bio strong { color: var(--red); font-weight: 700; }
-
-.skill-comic-row {
-  display: flex; align-items: center; gap: 12px;
-  margin-bottom: 16px;
-}
-.skill-comic-label {
-  font-family: 'Bangers', cursive;
-  font-size: 1rem; letter-spacing: .1em;
-  color: var(--ink); min-width: 130px;
-}
-.skill-track {
-  flex: 1; height: 20px;
-  background: var(--paper);
-  border: var(--border); position: relative;
-  overflow: hidden;
-}
-.skill-bar-comic {
-  height: 100%; width: 0;
-  background: repeating-linear-gradient(
-    45deg,
-    var(--red) 0px, var(--red) 8px,
-    var(--yellow) 8px, var(--yellow) 16px
-  );
-  transition: width 1.8s cubic-bezier(.16,1,.3,1);
-  border-right: 2px solid var(--ink);
-}
-.skill-track.animate .skill-bar-comic { width: var(--w); }
-.skill-pct {
-  font-family: 'Bangers', cursive;
-  font-size: .9rem; color: var(--ink); min-width: 36px;
-}
-
-/* ── FILMOGRAPHY ── */
-#films { background: var(--paper); }
-#series { background: var(--white); }
-
-.cat-badge {
-  font-family: 'Bangers', cursive;
-  font-size: .8rem; letter-spacing: .25em;
-  display: inline-flex; align-items: center; gap: 8px;
-  margin-bottom: 20px; padding: 4px 14px;
-  border: var(--border); box-shadow: var(--shadow-sm);
-}
-.cat-badge.tel { background: var(--blue); color: var(--yellow); }
-.cat-badge.hin { background: var(--red); color: var(--white); }
-.cat-badge.web { background: var(--purple); color: var(--white); }
-.cat-badge.tv  { background: var(--green); color: var(--ink); }
-.cat-badge.mic { background: var(--cyan); color: var(--ink); }
-.cat-badge::before { content: "◆"; font-size: .6rem; }
-
-/* Reel = horizontal scroll */
-.film-reel-outer { position: relative; margin: 0 -60px; padding: 0 60px; overflow: hidden; }
-.film-reel-outer::before,.film-reel-outer::after {
-  content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none;
-}
-.film-reel-outer::before { left: 60px; background: linear-gradient(to right,var(--paper),transparent); }
-.film-reel-outer::after  { right: 60px; background: linear-gradient(to left,var(--paper),transparent); }
-.film-reel {
-  display: flex; gap: 0; overflow-x: auto;
-  scrollbar-width: none; scroll-snap-type: x mandatory; padding-bottom: 4px;
-}
-.film-reel::-webkit-scrollbar { display: none; }
-.film-reel .project-card { min-width: 280px; scroll-snap-align: start; flex-shrink: 0; }
-
-.reel-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
-.reel-btn {
-  font-family: 'Bangers', cursive; font-size: 1.6rem;
-  background: var(--ink); color: var(--yellow);
-  border: var(--border); padding: 4px 16px;
-  cursor: none; box-shadow: var(--shadow-sm);
-  transition: all .2s;
-}
-.reel-btn:hover { background: var(--yellow); color: var(--ink); transform: scale(1.05); }
-
-.projects-grid {
-  display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 0;
-}
-
-/* Comic project card */
-.project-card {
-  background: var(--white);
-  border: var(--border);
-  border-right: none; border-bottom: none;
-  padding: 24px;
-  position: relative; overflow: hidden;
-  transition: transform .2s, box-shadow .2s;
-  cursor: none;
-}
-.projects-grid .project-card:nth-child(3n) { border-right: var(--border); }
-.projects-grid .project-card:last-child { border-right: var(--border); }
-.film-reel .project-card { border: var(--border); }
-.project-card:hover {
-  transform: translate(-3px,-3px);
-  box-shadow: 6px 6px 0 var(--ink);
-  z-index: 2;
-}
-
-/* Colour stripe per card */
-.project-card::before {
-  content: ''; position: absolute;
-  top: 0; left: 0; right: 0; height: 6px;
-  background: linear-gradient(90deg, var(--red), var(--yellow));
-}
-.project-card:nth-child(2n)::before { background: linear-gradient(90deg, var(--blue), var(--cyan)); }
-.project-card:nth-child(3n)::before { background: linear-gradient(90deg, var(--purple), var(--red)); }
-
-.corner-accent { display: none; }
-
-.project-year {
-  font-family: 'Bangers', cursive;
-  font-size: .85rem; letter-spacing: .15em;
-  color: var(--red); margin-bottom: 6px; margin-top: 8px;
-}
-.project-title {
-  font-family: 'Bangers', cursive;
-  font-size: 1.5rem; letter-spacing: .04em;
-  color: var(--ink); margin-bottom: 12px; line-height: 1;
-}
-.project-meta { display: flex; flex-direction: column; gap: 5px; }
-.meta-row { display: flex; gap: 8px; align-items: baseline; }
-.meta-key {
-  font-family: 'Comic Neue', cursive;
-  font-weight: 700; font-size: .75rem;
-  color: var(--blue); text-transform: uppercase;
-  letter-spacing: .1em; min-width: 64px;
-}
-.meta-val { font-family: 'Comic Neue', cursive; font-size: .85rem; color: var(--ink); }
-
-.ott-badge {
-  display: inline-block; margin-top: 10px;
-  font-family: 'Bangers', cursive; font-size: .8rem;
-  letter-spacing: .1em; padding: 2px 10px;
-  border: 2px solid; cursor: none;
-}
-.badge-netflix  { border-color: #E50914; color: #E50914; background: rgba(229,9,20,.08); }
-.badge-prime    { border-color: #00A8E0; color: #00A8E0; background: rgba(0,168,224,.08); }
-.badge-hotstar  { border-color: #1F80E0; color: #1F80E0; background: rgba(31,128,224,.08); }
-.badge-aha      { border-color: #F5A623; color: #F5A623; background: rgba(245,166,35,.08); }
-.badge-zee5     { border-color: #6B52AE; color: #6B52AE; background: rgba(107,82,174,.08); }
-.badge-etvwin   { border-color: #2ECC71; color: #2ECC71; background: rgba(46,204,113,.08); }
-
-.in-production {
-  display: inline-flex; align-items: center; gap: 6px;
-  margin-top: 10px;
-  font-family: 'Bangers', cursive; font-size: .8rem;
-  letter-spacing: .1em; color: var(--red);
-}
-.in-production::before {
-  content: '';
-  width: 8px; height: 8px; background: var(--red); border-radius: 50%;
-  animation: blink 1s infinite;
-}
-@keyframes blink { 0%,100%{opacity:1;}50%{opacity:.2;} }
-
-/* ── THEATRE ── */
-#theatre { background: var(--ink); color: var(--white); position: relative; overflow: hidden; }
-#theatre .speed-lines { opacity: .08; }
-
-.theatre-comic {
-  display: grid; grid-template-columns: 280px 1fr; gap: 0;
-  border: 4px solid var(--yellow); box-shadow: 8px 8px 0 var(--yellow);
-  position: relative; z-index: 1;
-}
-.theatre-left {
-  background: var(--red);
-  border-right: 4px solid var(--yellow);
-  padding: 40px 30px;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center;
-}
-.theatre-years-big {
-  font-family: 'Bangers', cursive;
-  font-size: 7rem; color: var(--yellow);
-  text-shadow: 6px 6px 0 var(--ink);
-  line-height: .9; margin-bottom: 8px;
-}
-.theatre-years-label {
-  font-family: 'Bangers', cursive;
-  font-size: 1rem; letter-spacing: .2em;
-  color: var(--ink); background: var(--yellow);
-  padding: 4px 12px;
-}
-.theatre-right { padding: 48px; }
-.theatre-play-title {
-  font-family: 'Bangers', cursive;
-  font-size: 3rem; color: var(--yellow);
-  text-shadow: 3px 3px 0 var(--red); letter-spacing: .04em;
-  margin-bottom: 8px;
-}
-.theatre-role {
-  font-family: 'Special Elite', cursive;
-  font-size: 1.2rem; color: var(--cyan);
-  margin-bottom: 20px;
-}
-.theatre-desc {
-  font-family: 'Comic Neue', cursive;
-  font-size: 1rem; line-height: 1.8;
-  color: rgba(255,255,255,.75);
-}
-.theatre-desc strong { color: var(--yellow); }
-
-/* ── VOICE ── */
-#voice { background: var(--cyan); position: relative; overflow: hidden; }
-
-.voice-comic {
-  display: grid; grid-template-columns: 2fr 1fr; gap: 0;
-  border: var(--border-thick); box-shadow: var(--shadow);
-}
-.voice-panel-main {
-  background: var(--white);
-  border-right: var(--border-thick);
-  padding: 48px;
-}
-.voice-icon { font-size: 4rem; margin-bottom: 16px; }
-.voice-title {
-  font-family: 'Bangers', cursive;
-  font-size: 3rem; color: var(--ink); margin-bottom: 12px;
-  text-shadow: 3px 3px 0 var(--red);
-}
-.voice-desc { font-family: 'Comic Neue', cursive; font-size: 1rem; line-height: 1.75; color: var(--ink); margin-bottom: 24px; }
-.voice-panel-feature {
-  background: var(--ink);
-  padding: 48px; position: relative; overflow: hidden;
-}
-.voice-panel-feature::before {
-  content: 'MAJOR'; position: absolute; bottom: -10px; right: -5px;
-  font-family: 'Bangers', cursive; font-size: 5rem;
-  color: rgba(255,215,0,.08); letter-spacing: .1em; pointer-events: none;
-}
-.voice-feat-label { font-family: 'Bangers', cursive; font-size: .85rem; letter-spacing: .2em; color: var(--cyan); margin-bottom: 8px; }
-.voice-feat-title { font-family: 'Bangers', cursive; font-size: 2.5rem; color: var(--yellow); text-shadow: 3px 3px 0 var(--red); margin-bottom: 16px; }
-.voice-feat-meta { display: flex; flex-direction: column; gap: 8px; }
-.voice-feat-meta .meta-key { color: var(--cyan); }
-.voice-feat-meta .meta-val { color: var(--paper); }
-
-/* ── GALLERY ── */
-#gallery { background: var(--paper); }
-
-.gallery-filters {
-  display: flex; gap: 0; margin-bottom: 36px;
-  overflow-x: auto; scrollbar-width: none;
-  border: var(--border); box-shadow: var(--shadow-sm);
-}
-.gallery-filters::-webkit-scrollbar { display: none; }
-.gfilter {
-  font-family: 'Bangers', cursive; font-size: .95rem; letter-spacing: .1em;
-  padding: 10px 20px; background: var(--paper); color: var(--ink);
-  border: none; border-right: var(--border);
-  cursor: none; white-space: nowrap;
-  transition: all .2s; position: relative;
-}
-.gfilter:last-child { border-right: none; }
-.gfilter.active {
-  background: var(--ink); color: var(--yellow);
-}
-.gfilter:hover:not(.active) { background: var(--yellow); }
-
-.gallery-grid { columns: 4; column-gap: 4px; }
-.gallery-item {
-  break-inside: avoid; margin-bottom: 4px;
-  position: relative; overflow: hidden;
-  border: var(--border); cursor: none;
-  display: block;
-  transition: transform .2s, box-shadow .2s;
-}
-.gallery-item:hover {
-  transform: translate(-2px,-2px);
-  box-shadow: 5px 5px 0 var(--ink);
-  z-index: 2;
-}
-.gallery-item img {
-  width: 100%; display: block;
-  transition: filter .4s;
-  filter: contrast(1.1) saturate(0.8);
-}
-.gallery-item:hover img { filter: contrast(1.2) saturate(1.1); }
-
-/* Halftone overlay on gallery items */
-.gallery-item::before {
-  content: ''; position: absolute; inset: 0; z-index: 1;
-  background-image: radial-gradient(circle, rgba(0,0,0,0.3) 1px, transparent 1px);
-  background-size: 4px 4px;
-  opacity: 0;
-  transition: opacity .3s;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-.gallery-item:hover::before { opacity: 1; }
-
-.gi-overlay {
-  position: absolute; inset: 0; z-index: 2;
-  background: linear-gradient(to top, rgba(10,10,10,.85) 0%, transparent 50%);
-  opacity: 0; transition: opacity .3s;
-  display: flex; align-items: flex-end; padding: 10px;
-}
-.gallery-item:hover .gi-overlay { opacity: 1; }
-.gi-label {
-  font-family: 'Bangers', cursive; font-size: .85rem;
-  letter-spacing: .1em; color: var(--yellow);
-  background: var(--ink); padding: 2px 8px;
-}
-
-/* ── LIGHTBOX ── */
-.lightbox {
-  display: none; position: fixed; inset: 0; z-index: 1000;
-  background: rgba(10,10,10,.95);
-  align-items: center; justify-content: center; flex-direction: column;
-}
-.lightbox.open { display: flex; }
-.lb-img-wrap { position: relative; max-width: 88vw; max-height: 88vh; border: 4px solid var(--yellow); box-shadow: 10px 10px 0 var(--yellow); }
-.lb-img-wrap img { max-width: 100%; max-height: 88vh; object-fit: contain; display: block; }
-.lb-close {
-  position: fixed; top: 20px; right: 30px;
-  font-family: 'Bangers', cursive; font-size: 1rem; letter-spacing: .2em;
-  background: var(--red); color: var(--white);
-  border: var(--border); padding: 8px 16px;
-  cursor: none; box-shadow: var(--shadow-sm);
-  z-index: 1001;
-}
-.lb-nav {
-  position: fixed; top: 50%; transform: translateY(-50%);
-  font-family: 'Bangers', cursive; font-size: 4rem;
-  color: var(--yellow); background: var(--ink);
-  border: var(--border); cursor: none; z-index: 1001;
-  padding: 0 20px; line-height: 1;
-  box-shadow: var(--shadow-sm);
-  transition: background .2s, color .2s;
-}
-.lb-nav:hover { background: var(--yellow); color: var(--ink); }
-.lb-prev { left: 0; }
-.lb-next { right: 0; }
-.lb-caption {
-  margin-top: 14px;
-  font-family: 'Bangers', cursive; font-size: 1rem; letter-spacing: .2em;
-  color: var(--yellow); background: var(--ink);
-  padding: 4px 16px; border: 2px solid var(--yellow);
-}
-.lb-counter {
-  position: fixed; bottom: 20px;
-  font-family: 'Bangers', cursive; font-size: .9rem; letter-spacing: .2em;
-  color: var(--paper);
-}
-
-/* ── VIDEOS ── */
-#videos { background: var(--blue); color: var(--white); }
-#videos .chapter-title { color: var(--cyan); }
-
-.video-tabs {
-  display: flex; gap: 0; margin-bottom: 32px;
-  border: var(--border); overflow-x: auto; scrollbar-width: none;
-}
-.video-tabs::-webkit-scrollbar { display: none; }
-.vtab {
-  font-family: 'Bangers', cursive; font-size: .95rem; letter-spacing: .1em;
-  padding: 10px 18px;
-  background: rgba(255,255,255,.08); color: rgba(255,255,255,.6);
-  border: none; border-right: 2px solid rgba(255,255,255,.2);
-  cursor: none; white-space: nowrap; transition: all .2s;
-}
-.vtab:last-child { border-right: none; }
-.vtab.active { background: var(--yellow); color: var(--ink); }
-.vtab:hover:not(.active) { background: rgba(255,255,255,.15); color: var(--white); }
-
-.video-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(280px,1fr)); gap: 0; }
-.video-card {
-  background: rgba(255,255,255,.05);
-  border: 2px solid rgba(255,255,255,.2);
-  overflow: hidden; cursor: none;
-  transition: all .25s;
-}
-.video-card:hover { border-color: var(--yellow); transform: translate(-3px,-3px); box-shadow: 6px 6px 0 var(--yellow); }
-.video-thumb { position: relative; aspect-ratio: 16/9; background: rgba(0,0,0,.4); overflow: hidden; }
-.video-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; filter: grayscale(20%); }
-.video-card:hover .video-thumb img { transform: scale(1.06); }
-.video-play-overlay {
-  position: absolute; inset: 0;
-  display: flex; align-items: center; justify-content: center;
-  background: rgba(0,0,0,.2); transition: background .3s;
-}
-.video-card:hover .video-play-overlay { background: rgba(0,0,0,.4); }
-.play-circle {
-  width: 54px; height: 54px; background: var(--yellow);
-  clip-path: polygon(50% 0%,100% 50%,50% 100%,0% 50%);
-  display: flex; align-items: center; justify-content: center;
-  color: var(--ink); font-size: 1.2rem; padding-left: 4px;
-  transition: all .3s;
-}
-.video-card:hover .play-circle { background: var(--red); transform: scale(1.15) rotate(45deg); }
-.video-no-thumb { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Bangers', cursive; font-size: 1.2rem; color: rgba(255,255,255,.2); }
-.video-info { padding: 14px 16px; }
-.video-tag { font-family: 'Bangers', cursive; font-size: .8rem; letter-spacing: .2em; color: var(--cyan); margin-bottom: 4px; }
-.video-title { font-family: 'Bangers', cursive; font-size: 1.2rem; color: var(--white); margin-bottom: 2px; transition: color .2s; }
-.video-card:hover .video-title { color: var(--yellow); }
-.video-meta { font-family: 'Comic Neue', cursive; font-size: .8rem; color: rgba(255,255,255,.5); }
-
-.coming-soon-block {
-  padding: 80px; text-align: center;
-  border: 3px dashed rgba(255,215,0,.3);
-  position: relative; overflow: hidden;
-}
-.cs-title {
-  font-family: 'Bangers', cursive; font-size: 6rem;
-  color: rgba(255,215,0,.12); letter-spacing: .15em;
-  text-shadow: 8px 8px 0 rgba(230,57,70,.1);
-}
-.cs-sub {
-  font-family: 'Bangers', cursive; font-size: 1rem; letter-spacing: .3em;
-  color: rgba(255,215,0,.3);
-}
-
-/* ── SHORT FILMS + ADS ── */
-#shorts { background: var(--paper); }
-
-/* ── CONTACT ── */
-#contact { background: var(--red); color: var(--white); overflow: hidden; position: relative; }
-
-.contact-comic {
-  display: grid; grid-template-columns: repeat(3,1fr); gap: 0;
-  border: 4px solid var(--white); box-shadow: 8px 8px 0 var(--ink);
-}
-.contact-card {
-  background: rgba(255,255,255,.08);
-  border-right: 4px solid rgba(255,255,255,.3);
-  padding: 44px 36px;
-  position: relative; overflow: hidden;
-  transition: background .3s; cursor: none;
-}
-.contact-card:last-child { border-right: none; }
-.contact-card::before {
-  content: ''; position: absolute;
-  top: 0; left: 0; right: 0; height: 6px;
-  background: var(--yellow);
-  transform: scaleX(0); transform-origin: left;
-  transition: transform .4s;
-}
-.contact-card:hover { background: rgba(255,255,255,.15); }
-.contact-card:hover::before { transform: scaleX(1); }
-.contact-icon { font-size: 1.8rem; margin-bottom: 12px; opacity: .8; }
-.contact-type {
-  font-family: 'Bangers', cursive; font-size: .8rem; letter-spacing: .25em;
-  color: rgba(255,255,255,.6); margin-bottom: 6px;
-}
-.contact-value { font-family: 'Comic Neue', cursive; font-weight: 700; font-size: 1.1rem; color: var(--white); }
-.contact-value a { color: inherit; text-decoration: none; transition: color .2s; }
-.contact-value a:hover { color: var(--yellow); }
-
-/* Big action word in contact */
-.contact-action {
-  position: absolute; bottom: -20px; right: -10px;
-  font-family: 'Bangers', cursive; font-size: 7rem;
-  color: rgba(255,255,255,.06); pointer-events: none;
-  line-height: 1;
-}
-
-/* ── FOOTER ── */
-footer {
-  background: var(--ink);
-  border-top: 4px solid var(--yellow);
-  padding: 24px 60px;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.footer-logo {
-  font-family: 'Bangers', cursive; font-size: 1.5rem; letter-spacing: .15em;
-  color: var(--yellow); text-shadow: 2px 2px 0 var(--red);
-}
-.footer-copy { font-family: 'Comic Neue', cursive; font-size: .85rem; color: rgba(255,255,255,.5); }
-.social-links { display: flex; gap: 16px; }
-.social-link {
-  font-family: 'Bangers', cursive; font-size: .9rem; letter-spacing: .1em;
-  color: rgba(255,255,255,.5); text-decoration: none;
-  border: 2px solid rgba(255,255,255,.2); padding: 4px 12px;
-  transition: all .2s;
-}
-.social-link:hover { color: var(--yellow); border-color: var(--yellow); background: rgba(255,215,0,.1); }
-
-/* ── SCROLL REVEAL ── */
-.reveal { opacity: 0; transform: translateY(40px) rotate(1deg); transition: opacity .8s, transform .8s cubic-bezier(.16,1,.3,1); }
-.reveal.visible { opacity: 1; transform: none; }
-.reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity .8s, transform .8s cubic-bezier(.16,1,.3,1); }
-.reveal-left.visible { opacity: 1; transform: none; }
-.reveal-right { opacity: 0; transform: translateX(40px); transition: opacity .8s, transform .8s cubic-bezier(.16,1,.3,1); }
-.reveal-right.visible { opacity: 1; transform: none; }
-.reveal-scale { opacity: 0; transform: scale(.9) rotate(-1deg); transition: opacity .8s, transform .8s cubic-bezier(.16,1,.3,1); }
-.reveal-scale.visible { opacity: 1; transform: none; }
-.stagger > * { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s cubic-bezier(.16,1,.3,1); }
-.stagger.visible > *:nth-child(1) { opacity:1;transform:none;transition-delay:.04s; }
-.stagger.visible > *:nth-child(2) { opacity:1;transform:none;transition-delay:.1s; }
-.stagger.visible > *:nth-child(3) { opacity:1;transform:none;transition-delay:.16s; }
-.stagger.visible > *:nth-child(4) { opacity:1;transform:none;transition-delay:.22s; }
-.stagger.visible > *:nth-child(n+5) { opacity:1;transform:none;transition-delay:.28s; }
-
-/* ── SCROLLBAR ── */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--ink); }
-::-webkit-scrollbar-thumb { background: var(--yellow); border: 2px solid var(--ink); }
-
-/* ── LOADER ── */
-@keyframes fadeUp { from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;} }
-
-/* ── RESPONSIVE ── */
-@media(max-width:1024px){ .gallery-grid{columns:3;} }
-@media(max-width:900px){
-  #hero{grid-template-columns:1fr;}
-  .hero-right{height:55vw;}
-  .hero-panel-left{padding:80px 28px 40px;}
-  nav{padding:0 20px;}
-  .nav-links{display:none;}
-  .section-wrap{padding:50px 24px;}
-  .about-comic-grid,.voice-comic,.theatre-comic,.contact-comic{grid-template-columns:1fr;}
-  .theatre-left{padding:24px;}
-  .gallery-grid{columns:2;}
-  .film-reel-outer{margin:0 -24px;padding:0 24px;}
-  footer{flex-direction:column;gap:16px;text-align:center;padding:24px;}
-  body{cursor:auto;}
-  .cursor,.cursor-ring{display:none;}
-}
-@media(max-width:480px){.gallery-grid{columns:1;}.hero-name{font-size:clamp(4rem,14vw,7rem);}}
 </style>
 </head>
 <body>
 
-<!-- LOADER -->
-<div class="loader" id="loader">
-  <div class="loader-text">KD</div>
-  <div class="loader-sub">LOADING...</div>
-  <div class="loader-dots">
-    <div class="loader-dot"></div>
-    <div class="loader-dot"></div>
-    <div class="loader-dot"></div>
-  </div>
-</div>
+<div class="loader" id="loader"><div class="loader-text">KD</div><div class="loader-sub">ROLL 2026 · TAKE 01</div><div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div></div>
+<div class="cursor" id="cursor"></div><div class="cursor-ring" id="cursorRing"></div>
 
-<!-- CURSOR -->
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-
-<!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox">
   <button class="lb-close" onclick="lbClose()">✕ CLOSE</button>
   <button class="lb-nav lb-prev" onclick="lbNav(-1)">‹</button>
@@ -1085,90 +230,61 @@ footer {
   <button class="lb-nav lb-next" onclick="lbNav(1)">›</button>
 </div>
 
-<!-- NAV -->
 <nav>
   <a href="#" class="nav-logo">KRHEASH DEVRAJ</a>
   <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#films">Films</a></li>
-    <li><a href="#series">Series</a></li>
-    <li><a href="#theatre">Theatre</a></li>
-    <li><a href="#voice">Voice</a></li>
-    <li><a href="#gallery">Gallery</a></li>
-    <li><a href="#videos">Videos</a></li>
-    <li><a href="#contact">Contact</a></li>
+    <li><a href="#about">About</a></li><li><a href="#films">Films</a></li><li><a href="#series">Series</a></li>
+    <li><a href="#theatre">Theatre</a></li><li><a href="#voice">Voice</a></li><li><a href="#gallery">Gallery</a></li>
+    <li><a href="#videos">Videos</a></li><li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
 <section id="hero">
-  <div class="speed-lines"></div>
-  <div class="hero-panel-left">
-    <div class="starburst"></div>
-    <div class="hero-eyebrow">★ Actor · Writer · Voice-Over Artist ★</div>
-    <h1 class="hero-name">
-      <span class="solid">KRHEASH</span>
-      <span class="outline">DEVRAJ</span>
-    </h1>
-    <div class="hero-tagline">SALT &amp; PEPPER | 5′ 9″ | PLAYING AGE 35–45</div>
-    <div class="hero-stats">
-      <div class="stat-bubble"><div class="stat-value">8+</div><div class="stat-label">Theatre Years</div></div>
-      <div class="stat-bubble"><div class="stat-value">15+</div><div class="stat-label">Projects</div></div>
-      <div class="stat-bubble"><div class="stat-value">6</div><div class="stat-label">Languages</div></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Actor · Writer · Voice-Over Artist</div>
+    <h1 class="hero-name"><span>Krheash</span><br><span class="outline">DevRaj</span></h1>
+    <div class="hero-tagline">HYDERABAD · TELUGU · HINDI · ENGLISH</div>
+    <div class="spec-row">
+      <div class="spec"><div class="spec-k">Playing Age</div><div class="spec-v">35–45</div></div>
+      <div class="spec"><div class="spec-k">Height</div><div class="spec-v">5′9″</div></div>
+      <div class="spec"><div class="spec-k">Look</div><div class="spec-v">Salt &amp; Pepper</div></div>
+      <div class="spec"><div class="spec-k">Base</div><div class="spec-v">Hyderabad</div></div>
     </div>
-    <div class="hero-languages">
-      <div class="lang-label">LANGUAGES KNOWN:</div>
-      <div class="lang-pills">
-        <span class="lang-pill">Hindi</span>
-        <span class="lang-pill">English</span>
-        <span class="lang-pill">Bengali</span>
-        <span class="lang-pill">Malayalam</span>
-        <span class="lang-pill">Telugu</span>
-        <span class="lang-pill">Tamil</span>
-      </div>
+    <div class="hero-stats">
+      <div><div class="stat-value">10+</div><div class="stat-label">Years on Screen</div></div>
+      <div><div class="stat-value">8+</div><div class="stat-label">Years on Stage</div></div>
+      <div><div class="stat-value">6</div><div class="stat-label">Languages</div></div>
+    </div>
+    <div>
+      <div class="lang-label">LANGUAGES</div>
+      <div class="lang-pills"><span class="lang-pill">Telugu</span><span class="lang-pill">Hindi</span><span class="lang-pill">English</span><span class="lang-pill">Malayalam</span><span class="lang-pill">Tamil</span><span class="lang-pill">Bengali</span></div>
     </div>
   </div>
   <div class="hero-right">
-    <div class="hero-badge">LOOK: SALT &amp; PEPPER!</div>
+    <div class="hero-badge">LOOK · SALT &amp; PEPPER</div>
     <div class="hero-fallback" id="heroFallback"><div class="hero-mono">KD</div></div>
     <div class="hero-slideshow-wrap" id="heroSlideshow"></div>
-    <div class="slide-caption">
-      <span class="slide-caption-text">KRHEASH DEVRAJ — ACTOR</span>
-      <div class="slide-dots" id="slideDots"></div>
-    </div>
+    <div class="slide-caption"><span class="slide-caption-text">KRHEASH DEVRAJ — ACTOR</span><div class="slide-dots" id="slideDots"></div></div>
   </div>
 </section>
 
-<div class="divider"></div>
+<div class="clapper"><div class="clapper-stripes"></div><div class="clapper-text"><span><b>PROD.</b> Krheash DevRaj – Actor</span><span><b>ROLL</b> 2026</span><span><b>TAKE</b> 01</span></div></div>
 
-<!-- ABOUT -->
-<section id="about">
+<section id="about" class="paper">
   <div class="section-wrap">
-    <div class="chapter-header reveal">
-      <span class="chapter-num">01</span>
-      <h2 class="chapter-title">WHO AM I?</h2>
-      <div class="chapter-line"></div>
-    </div>
-    <div class="about-comic-grid reveal-scale">
-      <div class="about-panel">
-        <div class="about-panel-label">★ ORIGIN STORY ★</div>
-        <p class="about-bio">
-          Born in <strong>Kerala</strong>, raised in <strong>Kolkata</strong>, settled in <strong>Hyderabad</strong> — working as an IT professional for over a decade while building one of South India's most versatile acting careers.<br><br>
-          Trained in <strong>western &amp; classical dance</strong>, a committed fitness enthusiast, trained in <strong>horse-riding</strong>, an avid reader, and an associate writer with the <strong>Telugu Cine Writers' Association</strong>.
-        </p>
-        <div style="margin-top:20px;" class="bubble">
-          "Every character has a universe inside them."
-        </div>
+    <div class="chapter-header reveal"><span class="chapter-num">01</span><h2 class="chapter-title">About</h2><div class="chapter-line"></div></div>
+    <div class="about-grid reveal">
+      <div>
+        <div class="about-panel-label">Profile</div>
+        <p class="about-bio">Over a decade of screen work across Telugu and Hindi cinema, web series and commercials — known for <strong>authority figures</strong> and <strong>negative shades</strong>, with <strong>8+ years on stage</strong>.<br><br>
+        Born in <strong>Kerala</strong>, raised in <strong>Kolkata</strong>, settled in <strong>Hyderabad</strong>. Associate writer, <strong>Telugu Cine Writers' Association</strong>.</p>
+        <div class="bubble">"Every character has a universe inside them."</div>
       </div>
-      <div class="about-panel">
-        <div class="about-panel-label">★ POWER LEVEL ★</div>
-        <div class="about-skills">
-          <div class="skill-comic-row"><span class="skill-comic-label">Acting</span><div class="skill-track" style="--w:95%"><div class="skill-bar-comic"></div></div><span class="skill-pct">95%</span></div>
-          <div class="skill-comic-row"><span class="skill-comic-label">Voice Over</span><div class="skill-track" style="--w:90%"><div class="skill-bar-comic"></div></div><span class="skill-pct">90%</span></div>
-          <div class="skill-comic-row"><span class="skill-comic-label">Theatre</span><div class="skill-track" style="--w:92%"><div class="skill-bar-comic"></div></div><span class="skill-pct">92%</span></div>
-          <div class="skill-comic-row"><span class="skill-comic-label">Dance</span><div class="skill-track" style="--w:75%"><div class="skill-bar-comic"></div></div><span class="skill-pct">75%</span></div>
-          <div class="skill-comic-row"><span class="skill-comic-label">Horse Riding</span><div class="skill-track" style="--w:70%"><div class="skill-bar-comic"></div></div><span class="skill-pct">70%</span></div>
-          <div class="skill-comic-row"><span class="skill-comic-label">Screenwriting</span><div class="skill-track" style="--w:65%"><div class="skill-bar-comic"></div></div><span class="skill-pct">65%</span></div>
+      <div>
+        <div class="about-panel-label">Skills</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Western &amp; Classical Dance</span><span class="skill-tag">Horse Riding</span><span class="skill-tag">Fitness Training</span>
+          <span class="skill-tag">Voice-Over &amp; Dubbing · 6 Languages</span><span class="skill-tag">Screenwriting</span><span class="skill-tag">Theatre</span>
         </div>
       </div>
     </div>
@@ -1177,7 +293,6 @@ footer {
 
 <div class="divider"></div>
 
-<!-- FILMS -->
 <section id="films">
   <div class="section-wrap">
     <div class="chapter-header reveal">
@@ -1190,7 +305,7 @@ footer {
       <div class="cat-badge tel">Telugu Movies</div>
       <div class="film-reel-outer">
         <div class="film-reel" id="teluguReel">
-          <div class="project-card"><div class="corner-accent"></div><div class="project-year">IN PRODUCTION</div><div class="project-title">Aadarsha Kutumbam House No: 47 — AK47</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Trivikram Srinivas</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Rich Stock Broker</span></div><div class="meta-row"><span class="meta-key">Producer</span><span class="meta-val">Haarika &amp; Hassine Creations</span></div></div><span class="in-production">In Production</span></div>
+          <div class="project-card"><div class="corner-accent"></div><div class="project-year">2026</div><div class="project-title">Aadarsha Kutumbam House No: 47 — AK47</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Trivikram Srinivas</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Rich Stock Broker</span></div><div class="meta-row"><span class="meta-key">Producer</span><span class="meta-val">Haarika &amp; Hassine Creations</span></div></div><span class="ott-badge badge-netflix">Netflix</span></div>
           <div class="project-card"><div class="corner-accent"></div><div class="project-year">IN PRODUCTION</div><div class="project-title">Tyson Naidu</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Saagar K Chandra</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Negative Shade</span></div><div class="meta-row"><span class="meta-key">Producer</span><span class="meta-val">Gopichand &amp; Ram Achanta</span></div></div><span class="in-production">In Production</span></div>
           <div class="project-card"><div class="corner-accent"></div><div class="project-year">APRIL 2025</div><div class="project-title">Chaurya Paatam</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Nikhil Gollamari</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Negative Shade</span></div><div class="meta-row"><span class="meta-key">Producer</span><span class="meta-val">Nakkina Narrations</span></div></div><span class="ott-badge badge-prime">Amazon Prime</span></div>
           <div class="project-card"><div class="corner-accent"></div><div class="project-year">JANUARY 2025</div><div class="project-title">Pothugadda</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Dharma Raksha</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Negative Shade</span></div><div class="meta-row"><span class="meta-key">Producer</span><span class="meta-val">24 Cinema Street</span></div></div><span class="ott-badge badge-etvwin">ETV Win</span></div>
@@ -1204,7 +319,7 @@ footer {
       </div>
     </div>
 
-    <div style="margin-top:48px;" class="reveal">
+    <div style="margin-top:48px" class="reveal">
       <div class="cat-badge hin">Hindi Movies</div>
       <div class="projects-grid">
         <div class="project-card"><div class="corner-accent"></div><div class="project-year">4TH JULY 2014</div><div class="project-title">Bobby Jasoos</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Samar Sheikh</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Damodar Congress</span></div><div class="meta-row"><span class="meta-key">Producer</span><span class="meta-val">Born Free Entertainment</span></div></div><span class="ott-badge badge-netflix">Netflix</span></div>
@@ -1212,11 +327,9 @@ footer {
     </div>
   </div>
 </section>
-
 <div class="divider"></div>
 
-<!-- SERIES -->
-<section id="series">
+<section id="series" class="paper">
   <div class="section-wrap">
     <div class="chapter-header reveal">
       <span class="chapter-num">03</span>
@@ -1244,42 +357,26 @@ footer {
       </div>
     </div>
     <div style="margin-top:36px;" class="reveal">
-      <div class="cat-badge mic">Microfilms — Kuku TV</div>
+      <div class="cat-badge mic">Vertical Series — Kuku TV &amp; Quick TV</div>
       <div class="projects-grid">
         <div class="project-card"><div class="corner-accent"></div><div class="project-title">Teenpatti</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Kraanthi Kumar</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Negative Lead</span></div><div class="meta-row"><span class="meta-key">Platform</span><span class="meta-val">Kuku TV App</span></div></div></div>
         <div class="project-card"><div class="corner-accent"></div><div class="project-title">Khaidhi</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Ganesh Reddy</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Negative Lead</span></div><div class="meta-row"><span class="meta-key">Platform</span><span class="meta-val">Kuku TV App</span></div></div></div>
+        <div class="project-card"><div class="corner-accent"></div><div class="project-title">Amma Deevena</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Vikram (Negative Lead)</span></div><div class="meta-row"><span class="meta-key">Platform</span><span class="meta-val">Quick TV App</span></div></div></div>
       </div>
     </div>
   </div>
 </section>
-
 <div class="divider"></div>
 
-<!-- THEATRE -->
 <section id="theatre">
-  <div class="speed-lines"></div>
   <div class="section-wrap">
-    <div class="chapter-header reveal">
-      <span class="chapter-num" style="color:var(--yellow);">04</span>
-      <h2 class="chapter-title" style="color:var(--yellow);text-shadow:3px 3px 0 var(--red);">THEATRE</h2>
-      <div class="chapter-line" style="background:var(--yellow);"></div>
-    </div>
-    <div class="theatre-comic reveal-scale">
-      <div class="theatre-left">
-        <div class="theatre-years-big">8+</div>
-        <div class="theatre-years-label">YEARS ON STAGE</div>
-      </div>
-      <div class="theatre-right">
-        <div class="theatre-play-title">GAGANDAMAM-BAJYO</div>
+    <div class="chapter-header reveal"><span class="chapter-num">04</span><h2 class="chapter-title">Theatre</h2><div class="chapter-line"></div></div>
+    <div class="theatre-grid reveal">
+      <div><div class="theatre-years-big">8+</div><div class="theatre-years-label">YEARS ON STAGE</div></div>
+      <div>
+        <div class="theatre-play-title">Gagan Damama Bajyo</div>
         <div class="theatre-role">as Chandrashekhar Azad</div>
-        <p class="theatre-desc">
-          Portrayed the legendary freedom fighter <strong>Chandrashekhar Azad</strong> in this iconic play written by Bollywood actor and playwright <strong>Piyush Mishra</strong>, staged at the prestigious <strong>Ravindra Bharati</strong>, Hyderabad.
-        </p>
-        <div style="margin-top:24px;">
-          <div class="bubble" style="display:inline-block;background:var(--yellow);border-color:var(--yellow);">
-            <span style="color:var(--ink);">"A defining performance showcasing the ability to carry historical characters."</span>
-          </div>
-        </div>
+        <p class="theatre-desc">Portrayed the legendary freedom fighter <strong>Chandrashekhar Azad</strong> in the iconic play by Bollywood actor and playwright <strong>Piyush Mishra</strong>, staged at <strong>Ravindra Bharati</strong>, Hyderabad.</p>
       </div>
     </div>
   </div>
@@ -1287,29 +384,21 @@ footer {
 
 <div class="divider"></div>
 
-<!-- VOICE -->
-<section id="voice">
+<section id="voice" class="paper">
   <div class="section-wrap">
-    <div class="chapter-header reveal">
-      <span class="chapter-num">05</span>
-      <h2 class="chapter-title">VOICE OVER</h2>
-      <div class="chapter-line"></div>
-    </div>
-    <div class="voice-comic reveal-scale">
-      <div class="voice-panel-main">
-        <div class="voice-icon">🎙️</div>
-        <div class="voice-title">THE VOICE BEHIND THE VISION</div>
-        <p class="voice-desc">Multilingual voice work across six languages — bringing the same depth and authenticity to the booth as to the screen.</p>
-        <div class="lang-pills">
-          <span class="lang-pill">Hindi</span><span class="lang-pill">English</span><span class="lang-pill">Bengali</span>
-          <span class="lang-pill">Malayalam</span><span class="lang-pill">Telugu</span><span class="lang-pill">Tamil</span>
-        </div>
+    <div class="chapter-header reveal"><span class="chapter-num">05</span><h2 class="chapter-title">Voice Over</h2><div class="chapter-line"></div></div>
+    <div class="voice-grid reveal">
+      <div class="voice-main">
+        <div class="about-panel-label">Voice-over &amp; dubbing</div>
+        <div class="voice-title">The voice behind the vision</div>
+        <p class="voice-desc">Multilingual voice work across six languages — the same depth and authenticity in the booth as on screen.</p>
+        <div class="lang-pills"><span class="lang-pill">Telugu</span><span class="lang-pill">Hindi</span><span class="lang-pill">English</span><span class="lang-pill">Malayalam</span><span class="lang-pill">Tamil</span><span class="lang-pill">Bengali</span></div>
       </div>
-      <div class="voice-panel-feature">
-        <div class="voice-feat-label">★ FEATURED WORK ★</div>
+      <div class="voice-feat">
+        <div class="voice-feat-label">FEATURED WORK</div>
         <div class="voice-feat-title">MAJOR</div>
-        <div class="voice-feat-meta project-meta">
-          <div class="meta-row"><span class="meta-key">Released</span><span class="meta-val">3rd June 2022</span></div>
+        <div class="project-meta">
+          <div class="meta-row"><span class="meta-key">Released</span><span class="meta-val">3 June 2022</span></div>
           <div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Sasi Kiran Tikka</span></div>
           <div class="meta-row"><span class="meta-key">Role</span><span class="meta-val">Multiple Characters</span></div>
           <div class="meta-row"><span class="meta-key">Producer</span><span class="meta-val">GMB Ent. / Sony Pictures</span></div>
@@ -1321,7 +410,6 @@ footer {
 
 <div class="divider"></div>
 
-<!-- SHORT FILMS & ADS -->
 <section id="shorts">
   <div class="section-wrap">
     <div class="chapter-header reveal">
@@ -1334,7 +422,7 @@ footer {
       <div class="projects-grid">
         <div class="project-card"><div class="corner-accent"></div><div class="project-title">Boarding</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Abhishek Kumar</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Shiva Singh (Father)</span></div></div></div>
         <div class="project-card"><div class="corner-accent"></div><div class="project-title">A Drug Story</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Balaji Ram</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Father</span></div><div class="meta-row"><span class="meta-key">Theme</span><span class="meta-val">Child Heart Awareness</span></div></div><span class="in-production">Awaiting Release</span></div>
-        <div class="project-card"><div class="corner-accent"></div><div class="project-title">I'm Sorry</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Krheash DevRaj</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Suraj</span></div></div></div>
+        <div class="project-card"><div class="corner-accent"></div><div class="project-title">I'm Sorry</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Krheash DevRaj</span></div><div class="meta-row"><span class="meta-key">Character</span><span class="meta-val">Suraj</span></div><div class="meta-row"><span class="meta-key">Watch</span><span class="meta-val">On YouTube</span></div></div></div>
       </div>
     </div>
     <div style="margin-top:40px;" class="reveal">
@@ -1350,14 +438,13 @@ footer {
         <div class="project-card"><div class="corner-accent"></div><div class="project-title">Teacher's Day</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Surya Srikanth</span></div></div></div>
         <div class="project-card"><div class="corner-accent"></div><div class="project-title">ASBL Builders</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Sweta Pendayala</span></div></div></div>
         <div class="project-card"><div class="corner-accent"></div><div class="project-title">Zavaine Matic</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Director</span><span class="meta-val">Vinnu Muthyala</span></div></div></div>
+        <div class="project-card"><div class="corner-accent"></div><div class="project-title">Amgen India</div><div class="project-meta"><div class="meta-row"><span class="meta-key">Type</span><span class="meta-val">Commercial</span></div></div></div>
       </div>
     </div>
   </div>
 </section>
-
 <div class="divider"></div>
 
-<!-- GALLERY -->
 <section id="gallery">
   <div class="section-wrap">
     <div class="chapter-header reveal">
@@ -1379,16 +466,14 @@ footer {
     <div class="gallery-grid" id="galleryGrid"></div>
   </div>
 </section>
-
 <div class="divider"></div>
 
-<!-- VIDEOS -->
-<section id="videos">
+<section id="videos" class="paper">
   <div class="section-wrap">
     <div class="chapter-header reveal">
-      <span class="chapter-num" style="color:var(--cyan);">08</span>
+      <span class="chapter-num">08</span>
       <h2 class="chapter-title">VIDEOS</h2>
-      <div class="chapter-line" style="background:var(--cyan);"></div>
+      <div class="chapter-line"></div>
     </div>
     <div class="video-tabs reveal">
       <button class="vtab active" onclick="switchVideoTab('all',this)">ALL</button>
@@ -1405,51 +490,29 @@ footer {
     </div>
   </div>
 </section>
-
 <div class="divider"></div>
 
-<!-- CONTACT -->
 <section id="contact">
-  <div class="speed-lines" style="opacity:.06;"></div>
-  <div class="section-wrap" style="position:relative;z-index:1;">
-    <div class="chapter-header reveal">
-      <span class="chapter-num" style="background:var(--white);color:var(--red);">09</span>
-      <h2 class="chapter-title" style="color:var(--white);text-shadow:3px 3px 0 var(--ink);">GET IN TOUCH!</h2>
-      <div class="chapter-line" style="background:var(--white);"></div>
+  <div class="section-wrap">
+    <div class="chapter-header reveal"><span class="chapter-num">09</span><h2 class="chapter-title">Contact</h2><div class="chapter-line"></div></div>
+    <div class="reveal">
+      <div class="cut-to">CUT TO —</div>
+      <div class="cut-big">Your next project</div>
     </div>
-    <div style="text-align:center;margin-bottom:32px;" class="reveal">
-      <span class="action-word pow">★ CALL TO ACTION! ★</span>
-    </div>
-    <div class="contact-comic reveal-scale">
-      <div class="contact-card">
-        <div class="contact-icon">📱</div>
-        <div class="contact-type">MOBILE</div>
-        <div class="contact-value"><a href="tel:+919704055590">+91 9704055590</a></div>
-        <div class="contact-action">RING!</div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-icon">✉️</div>
-        <div class="contact-type">EMAIL</div>
-        <div class="contact-value"><a href="mailto:rtg.girish@gmail.com">rtg.girish@gmail.com</a></div>
-        <div class="contact-action">SEND!</div>
-      </div>
-      <div class="contact-card">
-        <div class="contact-icon">📍</div>
-        <div class="contact-type">BASE CITIES</div>
-        <div class="contact-value">Hyderabad · Kolkata · Kerala</div>
-        <div class="contact-action">FIND!</div>
-      </div>
+    <div class="contact-grid reveal">
+      <div class="contact-card"><div class="contact-type">MOBILE</div><div class="contact-value"><a href="tel:+919704055590">+91 9704055590</a></div></div>
+      <div class="contact-card"><div class="contact-type">EMAIL</div><div class="contact-value"><a href="mailto:rtg.girish@gmail.com">rtg.girish@gmail.com</a></div></div>
+      <div class="contact-card"><div class="contact-type">BASE</div><div class="contact-value">Hyderabad</div></div>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-logo">KRHEASH DEVRAJ</div>
   <div class="social-links">
-    <a href="https://twitter.com/krheash" class="social-link" target="_blank">@KRHEASH</a>
-    <a href="https://instagram.com/actor.krheash" class="social-link" target="_blank">@ACTOR.KRHEASH</a>
-    <a href="https://facebook.com/krheashraj" class="social-link" target="_blank">KRHEASHRAJ</a>
+    <a href="https://twitter.com/krheash" class="social-link" target="_blank" rel="noopener">@KRHEASH</a>
+    <a href="https://instagram.com/actor.krheash" class="social-link" target="_blank" rel="noopener">@ACTOR.KRHEASH</a>
+    <a href="https://facebook.com/krheashraj" class="social-link" target="_blank" rel="noopener">KRHEASHRAJ</a>
   </div>
   <div class="footer-copy">© 2026 KRHEASH DEVRAJ — ACTOR · WRITER · VOICE ARTIST</div>
 </footer>
@@ -1632,7 +695,7 @@ document.addEventListener('mousemove',e=>{
   cur.style.left=mx+'px';cur.style.top=my+'px';
 });
 (function ar(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(ar);})();
-document.querySelectorAll('a,button,.project-card,.lang-pill,.gfilter,.gallery-item,.vtab,.reel-btn,.stat-bubble,.contact-card,.video-card,.slide-dot').forEach(el=>{
+document.querySelectorAll('a,button,.project-card,.lang-pill,.gfilter,.gallery-item,.vtab,.reel-btn,.contact-card,.video-card,.slide-dot').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cur.classList.add('hov');ring.style.width='60px';ring.style.height='60px';});
   el.addEventListener('mouseleave',()=>{cur.classList.remove('hov');ring.style.width='40px';ring.style.height='40px';});
 });
@@ -1675,7 +738,7 @@ function renderGallery(){
   const grid=document.getElementById('galleryGrid');
   const items=activeFilter==='all'?dedup(ALL_PHOTOS):ALL_PHOTOS.filter(p=>p.cat===activeFilter);
   if(!items.length){
-    grid.innerHTML='<div style="padding:40px;text-align:center;font-family:Bangers,cursive;font-size:1.5rem;color:#aaa;border:3px dashed #ccc;">NO PHOTOS IN THIS CATEGORY YET!</div>';
+    grid.innerHTML='<div class="empty-note">NO FRAMES IN THIS CATEGORY YET</div>';
     return;
   }
   lbItems=items;
@@ -1686,7 +749,7 @@ function renderGallery(){
     </div>`).join('');
   requestAnimationFrame(()=>{
     grid.querySelectorAll('.gallery-item').forEach((el,i)=>{
-      el.style.opacity='0';el.style.transform='scale(.9) rotate(1deg)';
+      el.style.opacity='0';el.style.transform='scale(.96)';
       el.style.transition=`opacity .5s ${i*.02}s,transform .5s ${i*.02}s`;
       requestAnimationFrame(()=>{el.style.opacity='1';el.style.transform='none';});
     });
@@ -1740,11 +803,11 @@ const revObs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
       e.target.classList.add('visible');
-      e.target.querySelectorAll('.skill-track').forEach(b=>b.classList.add('animate'));
+      e.target
       // Stagger project cards
       e.target.querySelectorAll('.project-card').forEach((c,i)=>{
         c.style.opacity='0';c.style.transform='translateY(20px)';
-        c.style.transition=`opacity .5s ${i*.05}s,transform .5s ${i*.05}s,box-shadow .2s,transform .2s`;
+        c.style.transition=`opacity .5s ${i*.05}s,transform .5s ${i*.05}s,box-shadow .25s,border-color .25s`;
         setTimeout(()=>{c.style.opacity='1';c.style.transform='none';},50+i*50);
       });
       revObs.unobserve(e.target);
